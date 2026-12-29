@@ -101,6 +101,20 @@
       border-bottom: 1px solid var(--line);
     }
     .placeholder strong { display: block; color: var(--cyan-soft); margin-bottom: 5px; }
+
+    .screenshot-gallery {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px;
+    }
+    .screenshot-item {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(5, 17, 32, .72);
+    }
+    .screenshot-item img {
+      display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain;
+      background: #020a12;
+    }
+    .screenshot-caption { padding: 12px 14px; color: var(--cyan-soft); font-size: .88rem; font-weight: 750; }
+    .gallery-note { color: var(--muted); font-size: .9rem; margin-top: 12px; }
     .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(15, 42, 66, .75); color: var(--cyan-soft); font-size: .88rem; font-weight: 650; }
     .resource-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
@@ -115,7 +129,7 @@
       nav a { font-size: .82rem; }
       .hero { padding: 65px 0 45px; }
       .profile-strip { grid-template-columns: repeat(2, 1fr); }
-      .grid, .resource-list { grid-template-columns: 1fr; }
+      .grid, .resource-list, .screenshot-gallery { grid-template-columns: 1fr; }
       section { padding: 44px 0; }
     }
     @media (max-width: 420px) {
@@ -287,9 +301,41 @@
               <p><strong>Problem statement:</strong> A fitness application needs reliable ways to store activity records, obtain information from external services and use device capabilities. The enhanced PulseTracker project extends the original application by integrating local storage, cloud services, API connectivity and sensor-based functionality.</p>
               <p class="reflection"><strong>Lessons learned:</strong> This project strengthened my understanding of integrating multiple Android technologies within one application. I gained practical experience working with Jetpack Compose, Room, Retrofit, Firebase Firestore and Android sensors, as well as testing how the components work together.</p>
               <div class="project-actions">
-                <a class="button" href="https://github.com/a211384-Manik/PulseTracker-V2" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                <span class="button secondary" aria-disabled="true">GitHub repository pending</span>
               </div>
+              <p class="note">Project 2 VSR is available above. The screenshots below show the main features of the running application.</p>
+              <div class="screenshot-gallery" aria-label="PulseTracker application screenshots">
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_01_Dashboard.png" alt="PulseTracker dashboard screen" loading="lazy">
+                  <figcaption class="screenshot-caption">01 · Dashboard</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_02_Weather.png" alt="PulseTracker weather screen" loading="lazy">
+                  <figcaption class="screenshot-caption">02 · Weather</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_03_StepCounter.png" alt="PulseTracker step counter screen" loading="lazy">
+                  <figcaption class="screenshot-caption">03 · Step Counter</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_04_ActivityHistory.png" alt="PulseTracker activity history screen" loading="lazy">
+                  <figcaption class="screenshot-caption">04 · Activity History</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_05_ActivityDetails.png" alt="PulseTracker activity details screen" loading="lazy">
+                  <figcaption class="screenshot-caption">05 · Activity Details</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_06_AddActivity.png" alt="PulseTracker add activity screen" loading="lazy">
+                  <figcaption class="screenshot-caption">06 · Add Activity</figcaption>
+                </figure>
+                <figure class="screenshot-item">
+                  <img src="PulseTracker_07_FitnessSummary.png" alt="PulseTracker fitness summary screen" loading="lazy">
+                  <figcaption class="screenshot-caption">07 · Fitness Summary</figcaption>
+                </figure>
               </div>
+              <p class="gallery-note">Application screenshots captured during testing of PulseTracker Enhanced Version.</p>
+            </div>
           </article>
         </div>
       </div>
