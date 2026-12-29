@@ -153,6 +153,7 @@
         <a href="#home">Home</a>
         <a href="#labs">Labs</a>
         <a href="#projects">Projects</a>
+        <a href="#gallery">PulseTracker Gallery</a>
         <a href="#reflection">Reflection</a>
         <a href="#skills">Skills</a>
         <a href="#resources">Resources</a>
@@ -303,41 +304,52 @@
               <div class="project-actions">
                 <span class="button secondary" aria-disabled="true">GitHub repository pending</span>
               </div>
-              <p class="note">Project 2 VSR is available above. The screenshots below show the main features of the running application.</p>
-              <div class="screenshot-gallery" aria-label="PulseTracker application screenshots">
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_01_Dashboard.png" alt="PulseTracker dashboard screen" loading="lazy">
-                  <figcaption class="screenshot-caption">01 · Dashboard</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_02_Weather.png" alt="PulseTracker weather screen" loading="lazy">
-                  <figcaption class="screenshot-caption">02 · Weather</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_03_StepCounter.png" alt="PulseTracker step counter screen" loading="lazy">
-                  <figcaption class="screenshot-caption">03 · Step Counter</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_04_ActivityHistory.png" alt="PulseTracker activity history screen" loading="lazy">
-                  <figcaption class="screenshot-caption">04 · Activity History</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_05_ActivityDetails.png" alt="PulseTracker activity details screen" loading="lazy">
-                  <figcaption class="screenshot-caption">05 · Activity Details</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_06_AddActivity.png" alt="PulseTracker add activity screen" loading="lazy">
-                  <figcaption class="screenshot-caption">06 · Add Activity</figcaption>
-                </figure>
-                <figure class="screenshot-item">
-                  <img src="PulseTracker_07_FitnessSummary.png" alt="PulseTracker fitness summary screen" loading="lazy">
-                  <figcaption class="screenshot-caption">07 · Fitness Summary</figcaption>
-                </figure>
-              </div>
-              <p class="gallery-note">Application screenshots captured during testing of PulseTracker Enhanced Version.</p>
+              <p class="note">The application interface and feature demonstrations are documented in the dedicated PulseTracker Gallery section below.</p>
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Application evidence</div>
+          <h2>PulseTracker Gallery</h2>
+          <p>Seven screenshots from the running PulseTracker Enhanced Version, showing its main screens and fitness features.</p>
+        </div>
+        <div class="screenshot-gallery" aria-label="PulseTracker application screenshots">
+          <figure class="screenshot-item">
+            <img src="PulseTracker_01_Dashboard.png" alt="PulseTracker dashboard screen" loading="lazy">
+            <figcaption class="screenshot-caption">01 · Dashboard</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_02_Weather.png" alt="PulseTracker outdoor fitness weather screen" loading="lazy">
+            <figcaption class="screenshot-caption">02 · Weather</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_03_StepCounter.png" alt="PulseTracker step counter screen" loading="lazy">
+            <figcaption class="screenshot-caption">03 · Step Counter</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_04_ActivityHistory.png" alt="PulseTracker activity history screen" loading="lazy">
+            <figcaption class="screenshot-caption">04 · Activity History</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_05_ActivityDetails.png" alt="PulseTracker activity details screen" loading="lazy">
+            <figcaption class="screenshot-caption">05 · Activity Details</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_06_AddActivity.png" alt="PulseTracker add activity screen" loading="lazy">
+            <figcaption class="screenshot-caption">06 · Add Activity</figcaption>
+          </figure>
+          <figure class="screenshot-item">
+            <img src="PulseTracker_07_FitnessSummary.png" alt="PulseTracker fitness summary screen" loading="lazy">
+            <figcaption class="screenshot-caption">07 · Fitness Summary</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">Screenshots are displayed from the image files stored in the root of this GitHub Pages repository.</p>
       </div>
     </section>
 
@@ -349,13 +361,30 @@
         </div>
         <div class="reflection-panel">
           <p>
-            My learning journey in Mobile Programming progressed from creating basic user interfaces in Lab 1
-            to implementing interaction, Material Design, navigation and local data persistence with Room.
-            Through PulseTracker Version 1.0, I brought these foundations together in a health and fitness
-            application, then extended my skills in Project 2 by integrating technologies such as Retrofit,
-            Firebase Firestore and Android sensors. Overall, the course has improved my confidence in designing,
-            developing, integrating and testing Android applications while showing me how mobile technology can
-            contribute to health and well-being.
+            During the development and testing of PulseTracker, I faced problems that required more than simply
+            completing the screen designs. One major issue occurred when the Android Emulator repeatedly terminated
+            before the application could start. The ADB device list was empty, so I could not install or test the app
+            through the emulator. I inspected the verbose emulator log and found graphics initialisation messages
+            involving SwiftShader and Vulkan. I then launched the AVD with software rendering and Vulkan disabled
+            using <code>-gpu swiftshader -feature -Vulkan</code>. This allowed the emulator to start, teaching me
+            to investigate the development environment separately from application code instead of immediately
+            changing working project files.
+          </p>
+          <p>
+            I also tested the goal-setting validation rather than assuming that the form worked correctly. Entering
+            zero and negative goal values was expected to be rejected, and I confirmed that the validation warning
+            appeared. During this testing I noticed an earlier behaviour where an invalid value could reset the goal
+            to the default value of 150; I revisited the validation flow and checked that invalid input was not
+            accepted as a valid goal. I also used a 6.2 km activity entry to check the activity-recording and history
+            flow, and verified that the rejection popup appeared for invalid input. These tests showed me why both
+            normal cases and boundary cases must be checked.
+          </p>
+          <p>
+            Another practical lesson was that a successful Gradle build does not guarantee that the emulator will
+            run correctly. I learned to separate build errors, emulator startup problems, and application behaviour
+            into different troubleshooting steps. Overall, this project improved my ability to read logs, isolate a
+            fault, test a targeted fix, and verify the result before moving on. It also reminded me to preserve a
+            working project configuration and make changes one at a time.
           </p>
         </div>
       </div>
